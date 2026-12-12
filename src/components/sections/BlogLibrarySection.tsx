@@ -15,11 +15,16 @@ export function BlogLibrarySection() {
 
   useEffect(() => {
     if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [selected]);
 
   return (
@@ -111,20 +116,28 @@ export function BlogLibrarySection() {
         </div>
       </div>
 
-      {/* Article Modal (z-[80]) */}
+      {/* Article Modal (z-[80]) — opaque surface + crisp transform/opacity transition prevents mobile bleed-through */}
       <AnimatePresence>
         {selected && (
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="blog-modal-title"
-            initial={reducedMotion ? { opacity: 0 } : { clipPath: "circle(0% at 50% 50%)", opacity: 0.7 }}
-            animate={reducedMotion ? { opacity: 1 } : { clipPath: "circle(150% at 50% 50%)", opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { clipPath: "circle(0% at 50% 50%)", opacity: 0.4 }}
-            transition={{ duration: reducedMotion ? 0.25 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-cocoa-deep/85 p-4 backdrop-blur-lg sm:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0.15 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-cocoa-deep/80 p-4 sm:p-8"
           >
-            <div className="glass-card relative my-auto w-full max-w-2xl overflow-hidden rounded-[2rem] bg-cream p-6 sm:p-10">
+            <motion.div
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
+              animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: reducedMotion ? 0.15 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-cocoa/15 bg-[#FBF5EC] p-6 shadow-2xl sm:p-10"
+            >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -134,7 +147,7 @@ export function BlogLibrarySection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-peach">
+              <p className="pr-12 text-[11px] font-medium uppercase tracking-[0.2em] text-peach">
                 {selected.category} · {selected.readTime}
               </p>
               <h3
@@ -153,7 +166,7 @@ export function BlogLibrarySection() {
               <p className="mt-6 border-t border-cocoa/10 pt-4 text-xs text-cocoa-muted">
                 Educational overview only. {CLINIC_CONTACT.disclaimer}
               </p>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

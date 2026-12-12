@@ -3,6 +3,7 @@ import { ConcernSelectorSection } from "@/components/sections/ConcernSelectorSec
 import { AboutSection } from "@/components/sections/AboutSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { TreatmentsLensRail } from "@/components/sections/TreatmentsLensRail";
+import { AdvancedMachinesSection } from "@/components/sections/AdvancedMachinesSection";
 import { VisitStepsSection } from "@/components/sections/VisitStepsSection";
 import { ResultsSection } from "@/components/sections/ResultsSection";
 import { DoctorsSection } from "@/components/sections/DoctorsSection";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <AboutSection />
       <StatsSection />
       <TreatmentsLensRail />
+      <AdvancedMachinesSection />
       <VisitStepsSection />
       <ResultsSection />
       <DoctorsSection />

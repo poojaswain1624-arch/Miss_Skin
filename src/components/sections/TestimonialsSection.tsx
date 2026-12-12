@@ -61,19 +61,19 @@ export function TestimonialsSection() {
           </button>
         </div>
 
-        <Reveal variant="lensClip" className="mt-12">
+        <Reveal variant="fadeUp" className="mt-12">
           <div
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            className="glass-card-dark relative overflow-hidden rounded-[2.25rem] p-7 sm:p-11"
+            className="relative overflow-hidden rounded-[2.25rem] border border-cream/15 bg-cocoa/90 p-7 shadow-glass-dark sm:p-11"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: reducedMotion ? 0.25 : 1.15, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: reducedMotion ? 0.2 : 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="grid gap-8 md:grid-cols-12 md:items-center"
               >
                 {/* Slow Ken Burns Circular Avatar */}

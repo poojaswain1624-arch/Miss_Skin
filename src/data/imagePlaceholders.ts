@@ -279,5 +279,47 @@ export const IMAGE_ASSETS = {
     "height": 1024,
     "blurDataURL": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoUABwAPt1co0yopSMiMBgMARAbiUAVx62kGAPzlUzSx2WlS3mIohplz1zEEAD9GHiahoLXa0vD7RYeAXpQokg3VAYd66mVee+jTl2/JHwvJzpX7J79ylKUA5ZzxLdHCncn4OLjIZXRf1wPYS/vq81tBRdg26N2q7NHb9te0T8kdM/2g/7ly/14AVUKGR+FonMMcwiIAAT9RjfjM1D8YQ6X4S1qp1jBM+EopwpYJgmzx/5BUIY2GaMAAAA=",
     "available": true
+  },
+  "machineHydrafacial": {
+    "src": "/images/machines/machine-hydrafacial.webp",
+    "width": 1000,
+    "height": 750,
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOmUAXoA1AVQguuQAD+7UkWoBOW1V2c2LuIWK3BammkV/cqpMFOiw+4oB3hkHYe7GXw0YkMF6h15xzjHaQkr5E6ZOaNcAzbO53gcPpwjTuwwPrLYIgA",
+    "available": true
+  },
+  "machineXlrf": {
+    "src": "/images/machines/machine-xlrf.webp",
+    "width": 1400,
+    "height": 1050,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAWlaK2AV5cAD+78Ow0PG+tgXPYOuZ605q76Zo0V1d2HsUxYTm8Ui5CAAA",
+    "available": true
+  },
+  "machineFireXel": {
+    "src": "/images/machines/machine-fire-xel.webp",
+    "width": 1400,
+    "height": 787,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoACoLzLuI8Hi7AAAAD8IPgmTwha9PYCjFGWQ4p51fbeCP062sSKoYF8+zGYtRIHgcMVYSoPXyNVHID1HdM2I+o+VeQXTxyUUhbFse+kuYaAAA==",
+    "available": true
+  },
+  "machineUltraformer": {
+    "src": "/images/machines/machine-ultraformer.webp",
+    "width": 1400,
+    "height": 787,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoUAAsAPu1krU6ppaSiMAgBMB2JZgC7Ef/gPNEZsM/CAkTXzAD+7Xrgmv+jG7ESmNHcqDk7oBdaCA+6ZEmycccfop9ecLZhttvlW7C0wslau1fzChAzutP5qvRV/xNPSt8ZnFsfwiF4AA==",
+    "available": true
+  },
+  "machineAmiea": {
+    "src": "/images/machines/machine-amiea.webp",
+    "width": 1400,
+    "height": 787,
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBACdASoUAAsAPu1kq04ppaQiMAgBMB2JZAC7FQA5/8B5V4YRYqrA3HyE5AD+79FUVtsFBxPRke3rm9t7S1Xbm7YVsX82SP4ZiNcffOZ3CAU2cHbctNTRVtzr5z7N1NqpcrNsV5cqPJccxZVwAA==",
+    "available": true
+  },
+  "machineWingderm": {
+    "src": "/images/machines/machine-wingderm.webp",
+    "width": 1400,
+    "height": 787,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASoUAAsAPu1iqU2ppaQiMAgBMB2JQBOmUABoTwdcr/XXuHDQIYAA/uEvupsPghljkV3FTolfLMT0E8NqR6NeSmNUJ3ENXfv9aS2xstWxdjpD4dHRPnkj9joO0RzjdvXU2GVZvAAA",
+    "available": true
   }
 } as const;

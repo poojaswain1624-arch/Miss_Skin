@@ -392,23 +392,86 @@ export const DOCTORS: DoctorProfile[] = [
   },
 ];
 
+export interface MachineItem {
+  id: string;
+  name: string;
+  badges: Array<{ label: string; highlight?: boolean }>;
+  description: string;
+  imageKey:
+    | "machineHydrafacial"
+    | "machineXlrf"
+    | "machineFireXel"
+    | "machineUltraformer"
+    | "machineAmiea"
+    | "machineWingderm";
+}
+
+export const ADVANCED_MACHINES: MachineItem[] = [
+  {
+    id: "hydrafacial",
+    name: "HydraFacial",
+    badges: [{ label: "US FDA-approved" }],
+    description:
+      "Patented 3-step hydradermabrasion — deep cleanse, extract and hydrate for an instant glow with no downtime.",
+    imageKey: "machineHydrafacial",
+  },
+  {
+    id: "xlrf",
+    name: "XL:RF Microneedling RF",
+    badges: [
+      { label: "First time in India", highlight: true },
+      { label: "US FDA-approved" },
+    ],
+    description:
+      "Fractional radiofrequency microneedling that lifts, tightens and smooths acne scars with minimal downtime.",
+    imageKey: "machineXlrf",
+  },
+  {
+    id: "fire-xel",
+    name: "Fire-Xel Fractional CO₂",
+    badges: [{ label: "US FDA-approved" }],
+    description:
+      "Fractional CO₂ resurfacing for scars, open pores, pigmentation and all-over skin renewal.",
+    imageKey: "machineFireXel",
+  },
+  {
+    id: "ultraformer",
+    name: "Ultraformer MPT (HIFU)",
+    badges: [
+      { label: "First time in India", highlight: true },
+      { label: "US FDA-approved" },
+    ],
+    description:
+      "Micro-focused ultrasound for non-surgical lifting and contouring of the face and neck — no downtime.",
+    imageKey: "machineUltraformer",
+  },
+  {
+    id: "amiea",
+    name: "Amiea Med",
+    badges: [{ label: "Precision device" }],
+    description:
+      "German-engineered precision device for micropigmentation and nano skin infusion treatments.",
+    imageKey: "machineAmiea",
+  },
+  {
+    id: "wingderm",
+    name: "WingDerm Diode Laser",
+    badges: [{ label: "US FDA-approved" }],
+    description:
+      "Virtually painless full-body diode laser hair removal, safe and effective for all skin types and tones.",
+    imageKey: "machineWingderm",
+  },
+];
+
 export interface TestimonialItem {
   id: string;
   name: string;
   role: string;
   quote: string;
-  imageKey: "testimonialPreethi" | "testimonialRani" | "testimonialHaritha";
+  imageKey: "testimonialPreethi" | "testimonialRani";
 }
 
 export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "haritha",
-    name: "Haritha",
-    role: "Software",
-    quote:
-      "I had a wonderful skincare experience at Misskin. The treatment was comfortable, and the team made me feel relaxed throughout the session.",
-    imageKey: "testimonialHaritha",
-  },
   {
     id: "preethi",
     name: "Preethi Srinivas",
