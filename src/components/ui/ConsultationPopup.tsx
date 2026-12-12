@@ -7,7 +7,6 @@ import { CLINIC_BRANCHES, CLINIC_CONTACT, SKIN_CONCERNS } from "@/data/clinicDat
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useMotionPreferences } from "@/components/motion/SmoothScrollProvider";
 
-const POPUP_DISMISSED_KEY = "misskin_popup_dismissed";
 const CONSULT_SUBMITTED_KEY = "misskin_consult_submitted";
 const IDLE_DELAY_MS = 5000;
 const SCROLL_END_DELAY_MS = 600;
@@ -33,21 +32,13 @@ export function ConsultationPopup() {
   const dismissPopup = useCallback(() => {
     setIsOpen(false);
     hasTriggeredRef.current = true;
-    try {
-      window.sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
   }, []);
 
   const canShowPopup = useCallback(() => {
     if (typeof window === "undefined") return false;
     if (hasTriggeredRef.current) return false;
     try {
-      if (
-        window.sessionStorage.getItem(POPUP_DISMISSED_KEY) === "1" ||
-        window.sessionStorage.getItem(CONSULT_SUBMITTED_KEY) === "1"
-      ) {
+      if (window.sessionStorage.getItem(CONSULT_SUBMITTED_KEY) === "1") {
         return false;
       }
     } catch {
@@ -65,11 +56,6 @@ export function ConsultationPopup() {
   const triggerOpen = useCallback(() => {
     if (!canShowPopup()) return;
     hasTriggeredRef.current = true;
-    try {
-      window.sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
-    } catch {
-      // Ignore
-    }
     if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
     if (scrollEndTimerRef.current) window.clearTimeout(scrollEndTimerRef.current);
     setIsOpen(true);
@@ -79,10 +65,7 @@ export function ConsultationPopup() {
     if (typeof window === "undefined") return;
 
     try {
-      if (
-        window.sessionStorage.getItem(POPUP_DISMISSED_KEY) === "1" ||
-        window.sessionStorage.getItem(CONSULT_SUBMITTED_KEY) === "1"
-      ) {
+      if (window.sessionStorage.getItem(CONSULT_SUBMITTED_KEY) === "1") {
         hasTriggeredRef.current = true;
         return;
       }
@@ -112,8 +95,7 @@ export function ConsultationPopup() {
       }, SCROLL_END_DELAY_MS);
     };
 
-    const handleScroll = () => {
-      scheduleIdleTrigger();
+    const handleScrollCheck = () => {
       const docHeight = document.documentElement.scrollHeight;
       const reachedBottom =
         docHeight > window.innerHeight + 200 &&
@@ -123,7 +105,7 @@ export function ConsultationPopup() {
       }
     };
 
-    const handleActivity = () => {
+    const handleUserActivity = () => {
       scheduleIdleTrigger();
     };
 
@@ -143,21 +125,23 @@ export function ConsultationPopup() {
       observer.observe(footerEl);
     }
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("pointerdown", handleActivity, { passive: true });
-    window.addEventListener("mousemove", handleActivity, { passive: true });
-    window.addEventListener("touchstart", handleActivity, { passive: true });
-    window.addEventListener("keydown", handleActivity);
+    // Track real user input (wheel, touch, click, keys) for the 5s idle countdown
+    // so Lenis smooth-scroll inertia or tiny pointer drift does not delay it.
+    window.addEventListener("scroll", handleScrollCheck, { passive: true });
+    window.addEventListener("wheel", handleUserActivity, { passive: true });
+    window.addEventListener("pointerdown", handleUserActivity, { passive: true });
+    window.addEventListener("touchstart", handleUserActivity, { passive: true });
+    window.addEventListener("keydown", handleUserActivity);
 
     return () => {
       if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
       if (scrollEndTimerRef.current) window.clearTimeout(scrollEndTimerRef.current);
       observer?.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("pointerdown", handleActivity);
-      window.removeEventListener("mousemove", handleActivity);
-      window.removeEventListener("touchstart", handleActivity);
-      window.removeEventListener("keydown", handleActivity);
+      window.removeEventListener("scroll", handleScrollCheck);
+      window.removeEventListener("wheel", handleUserActivity);
+      window.removeEventListener("pointerdown", handleUserActivity);
+      window.removeEventListener("touchstart", handleUserActivity);
+      window.removeEventListener("keydown", handleUserActivity);
     };
   }, [canShowPopup, triggerOpen]);
 
@@ -242,7 +226,6 @@ export function ConsultationPopup() {
 
       try {
         window.sessionStorage.setItem(CONSULT_SUBMITTED_KEY, "1");
-        window.sessionStorage.setItem(POPUP_DISMISSED_KEY, "1");
       } catch {
         // Ignore
       }
