@@ -75,6 +75,12 @@ export function AppointmentSection() {
         return;
       }
 
+      try {
+        window.sessionStorage.setItem("misskin_consult_submitted", "1");
+        window.sessionStorage.setItem("misskin_popup_dismissed", "1");
+      } catch {
+        // Ignore storage restrictions
+      }
       setSubmitted(true);
     } catch {
       setError(

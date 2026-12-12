@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { FloatingParticles } from "@/components/motion/FloatingParticles";
 import { DepthMeter } from "@/components/motion/DepthMeter";
 import { Navbar } from "@/components/layout/Navbar";
+import { ConsultationPopup } from "@/components/ui/ConsultationPopup";
 import { CLINIC_BRANCHES, CLINIC_CONTACT } from "@/data/clinicData";
 
 const cormorant = Cormorant_Garamond({
@@ -96,6 +97,7 @@ export default function RootLayout({
           <Navbar />
           <DepthMeter />
           <div id="main-content">{children}</div>
+          <ConsultationPopup />
         </SmoothScrollProvider>
       </body>
     </html>
