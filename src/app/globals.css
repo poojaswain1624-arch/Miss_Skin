@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #f4ebdd;
+  --bg-sand: #e3d3bd;
+  --accent-peach: #d98f6b;
+  --ink-cocoa: #3a2a22;
+  --accent-rose: #c9807a;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink-cocoa);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-cocoa);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(217, 143, 107, 0.28);
+  color: #3a2a22;
+}
+
+:focus-visible {
+  outline: 2px solid #d98f6b;
+  outline-offset: 3px;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #3a2a22;
+  color: #f4ebdd;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 0.3s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 4% paper/skin grain texture overlay (sits above nav, below modals/cursor) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: rgba(250, 245, 237, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(58, 42, 34, 0.11);
+  box-shadow:
+    0 14px 40px -16px rgba(58, 42, 34, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.glass-card-dark {
+  background: rgba(58, 42, 34, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(244, 235, 221, 0.16);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(244, 235, 221, 0.16);
+}
+
+/* Idle portrait breathing (6-8s slow scale) */
+@keyframes slow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-slow-breathe {
+  animation: slow-breathe 7.2s ease-in-out infinite;
+}
+
+/* Slow map-pin pulse */
+@keyframes lens-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-lens-pulse {
+  animation: lens-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Floating dust & micro-droplet drift (20-40s loops, transform + opacity only) */
+@keyframes float-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0);
+    opacity: 0.52;
+  }
+}
+
+@keyframes float-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-22px, 24px, 0);
+    opacity: 0.46;
+  }
+}
+
+@keyframes float-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(14px, 32px, 0);
+    opacity: 0.38;
+  }
+}
+
+/* Hide custom cursor when reduced motion or coarse pointer */
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-breathe,
+  .animate-lens-pulse {
+    animation: none !important;
+  }
+  .particle-drift {
+    animation: none !important;
+  }
+}
