@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
-import { LensCursor } from "@/components/motion/LensCursor";
 import { FloatingParticles } from "@/components/motion/FloatingParticles";
 import { DepthMeter } from "@/components/motion/DepthMeter";
 import { Navbar } from "@/components/layout/Navbar";
@@ -92,7 +91,6 @@ export default function RootLayout({
         />
 
         <SmoothScrollProvider>
-          <LensCursor />
           <FloatingParticles />
           <div className="grain-overlay" aria-hidden="true" />
           <Navbar />
