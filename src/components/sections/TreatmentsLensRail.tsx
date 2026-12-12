@@ -79,21 +79,11 @@ export function TreatmentsLensRail() {
           </div>
         </div>
 
-        {/* Flush Balanced 12-Column Grid:
-            - Desktop (lg+): Row 1 = 3 equal cards (col-span-4), Row 2 = 4 equal cards (col-span-3) -> 100% full-width rows, zero orphan gaps
-            - Tablet (sm..lg): 2-col grid with the 7th card spanning full 2 cols horizontally */}
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12">
+        {/* Uniform 6-Treatment Grid: 3x2 on desktop, 2x3 on tablet, single-column on mobile */}
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TREATMENTS.map((item, idx) => {
             const isFocused = idx === activeIndex;
             const imgAsset = IMAGE_ASSETS[item.imageKey];
-            const isTopRowDesktop = idx < 3;
-            const isLastTabletWide = idx === 6;
-
-            const spanClass = isTopRowDesktop
-              ? "lg:col-span-4"
-              : isLastTabletWide
-                ? "sm:col-span-2 lg:col-span-3"
-                : "lg:col-span-3";
 
             return (
               <button
@@ -106,27 +96,15 @@ export function TreatmentsLensRail() {
                   setExpanded(item);
                 }}
                 data-cursor="expand"
-                className={`group flex h-full flex-col overflow-hidden rounded-[1.85rem] border text-left transition-all duration-700 ${spanClass} ${
-                  isLastTabletWide ? "sm:flex-row lg:flex-col" : ""
-                } ${
+                className={`group flex h-full flex-col overflow-hidden rounded-[1.85rem] border text-left transition-all duration-700 ${
                   isFocused
                     ? "border-peach/80 bg-cream-soft shadow-lens z-20"
                     : "border-cocoa/12 bg-cream-soft/80 hover:border-peach/45 hover:bg-cream-soft z-10"
                 }`}
               >
                 {/* Clean bounded image frame — proportional height, zero awkward overlay circles */}
-                <div
-                  className={`p-3 pb-0 ${
-                    isLastTabletWide
-                      ? "sm:w-1/2 sm:pb-3 sm:pr-0 lg:w-full lg:pb-0 lg:pr-3"
-                      : ""
-                  }`}
-                >
-                  <div
-                    className={`relative w-full overflow-hidden rounded-[1.35rem] bg-sand/40 ${
-                      isTopRowDesktop ? "h-56" : "h-48"
-                    } ${isLastTabletWide ? "sm:h-full sm:min-h-[13rem] lg:h-48 lg:min-h-0" : ""}`}
-                  >
+                <div className="p-3 pb-0">
+                  <div className="relative h-52 w-full overflow-hidden rounded-[1.35rem] bg-sand/40">
                     {imgAsset?.available && imgAsset.src ? (
                       <Image
                         src={imgAsset.src}

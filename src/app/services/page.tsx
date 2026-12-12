@@ -6,7 +6,7 @@ import { ClosingLensFooter } from "@/components/layout/ClosingLensFooter";
 export const metadata: Metadata = {
   title: "Treatments & Services | Miss Skin Clinic Bangalore",
   description:
-    "Explore dermatologist-supervised procedures at Misskin Bangalore including Hydrafacial, Botox, HIFU, Chemical Peel, Laser Hair Removal, MNRF, and IV Glutathione.",
+    "Explore dermatologist-supervised procedures at Misskin Bangalore including Hydrafacial, HIFU, Chemical Peel, Laser Hair Removal, MNRF, and IV Glutathione.",
 };
 
 export default function ServicesPage() {

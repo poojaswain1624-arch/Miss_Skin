@@ -228,7 +228,6 @@ export interface TreatmentItem {
   concernSlugs: string[];
   imageKey:
     | "treatmentHydrafacial"
-    | "treatmentBotox"
     | "treatmentHifu"
     | "treatmentPeel"
     | "treatmentLaser"
@@ -256,22 +255,6 @@ export const TREATMENTS: TreatmentItem[] = [
       sessionTime: "45–60 minutes",
       downtime: "Minimal to none",
       suitability: "Oily, congested, dull, or dehydrated skin after barrier check.",
-    },
-  },
-  {
-    id: "botox",
-    slug: "botox-injection",
-    name: "Botox Injection",
-    depthTag: "1.5 mm · Dynamic Expression",
-    shortDesc: "Soften fine lines and wrinkles.",
-    fullDesc:
-      "Precisely measured neuromodulator micro-dosing performed exclusively by a dermatologist to relax hyperactive expression lines across the forehead, glabella, and crow's feet while keeping natural facial movement.",
-    concernSlugs: ["hifu"],
-    imageKey: "treatmentBotox",
-    details: {
-      sessionTime: "20–30 minutes",
-      downtime: "Resume daily routine immediately",
-      suitability: "Dynamic expression lines evaluated for balanced anatomical dosing.",
     },
   },
   {
@@ -597,12 +580,6 @@ export const FAQS: FaqItem[] = [
     question: "How many laser hair removal sessions will I need?",
     answer:
       "Most patients require 6 to 8 sessions spaced 4 to 6 weeks apart because laser energy targets follicles only during their active anagen growth phase. Hormonal factors such as PCOS may require periodic maintenance sessions, which your dermatologist will discuss transparently during consultation.",
-  },
-  {
-    id: "botox-fillers-duration",
-    question: "How long do Botox and fillers last?",
-    answer:
-      "Neuromodulator (Botox) effects typically settle in 7 to 14 days and last about 3 to 4 months depending on muscle activity and metabolism. Hyaluronic acid dermal fillers generally last 9 to 18 months depending on the placement depth and product cross-linking.",
   },
   {
     id: "active-acne-scars",
