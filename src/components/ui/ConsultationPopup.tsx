@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Phone, X } from "lucide-react";
+import { ArrowRight, Phone, X } from "lucide-react";
 import { CLINIC_CONTACT } from "@/data/clinicData";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useMotionPreferences } from "@/components/motion/SmoothScrollProvider";
@@ -20,7 +20,9 @@ const SKIN_CHECK_STEPS = [
 
 export function ConsultationPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSkinCheckStarted, setIsSkinCheckStarted] = useState(false);
   const { reducedMotion } = useMotionPreferences();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const hasTriggeredRef = useRef(false);
   const idleTimerRef = useRef<number | null>(null);
   const scrollEndTimerRef = useRef<number | null>(null);
@@ -139,8 +141,10 @@ export function ConsultationPopup() {
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousFocus = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") dismissPopup();
     };
@@ -148,6 +152,9 @@ export function ConsultationPopup() {
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [isOpen, dismissPopup]);
 
@@ -189,9 +196,15 @@ export function ConsultationPopup() {
               ease: [0.22, 1, 0.36, 1],
             }}
             onClick={(e) => e.stopPropagation()}
-            className="relative my-auto max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-[2rem] border border-cocoa/15 bg-[#FBF5EC] p-5 shadow-2xl sm:p-7"
+            data-lenis-prevent
+            className={`relative my-auto w-full rounded-[2rem] border border-cocoa/15 bg-[#FBF5EC] shadow-2xl ${
+              isSkinCheckStarted
+                ? "flex max-h-[calc(100dvh-2rem)] max-w-lg flex-col overflow-hidden sm:max-h-[calc(100dvh-3rem)]"
+                : "max-h-[92dvh] max-w-md overflow-y-auto p-5 sm:p-7"
+            }`}
           >
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={dismissPopup}
               aria-label="Close skin check popup"
@@ -200,72 +213,91 @@ export function ConsultationPopup() {
               <X className="h-4 w-4" />
             </button>
 
-            {/* Warm hero card matching appointment.misskin.in/skin-check/ */}
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-cocoa/10 bg-[#EFE4D2] p-5 sm:p-6">
-              {/* Concentric Lens Rings Motif */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none -right-8 -top-8 absolute h-40 w-40 rounded-full border border-cocoa/15"
-              >
-                <div className="absolute inset-5 rounded-full border border-cocoa/15" />
-                <div className="absolute inset-11 rounded-full border border-cocoa/15" />
-              </div>
+            {isSkinCheckStarted ? (
+              <>
+                <h3
+                  id="skin-check-popup-title"
+                  className="flex min-h-16 shrink-0 items-center px-6 pr-16 font-serif text-2xl text-cocoa sm:min-h-20"
+                >
+                  Skin check
+                </h3>
+                <iframe
+                  src={SKIN_CHECK_URL}
+                  title="Miss Skin skin check questionnaire"
+                  className="block h-[min(78dvh,48rem)] min-h-0 w-full border-0"
+                />
+              </>
+            ) : (
+              <>
+                {/* Warm hero card */}
+                <div className="relative overflow-hidden rounded-[1.5rem] border border-cocoa/10 bg-[#EFE4D2] p-5 sm:p-6">
+                  {/* Concentric Lens Rings Motif */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none -right-8 -top-8 absolute h-40 w-40 rounded-full border border-cocoa/15"
+                  >
+                    <div className="absolute inset-5 rounded-full border border-cocoa/15" />
+                    <div className="absolute inset-11 rounded-full border border-cocoa/15" />
+                  </div>
 
-              <p className="relative z-10 pr-10 text-[10px] font-medium uppercase tracking-[0.2em] text-cocoa-muted sm:text-[11px]">
-                Doctor-Led Skin Care
-              </p>
+                  <p className="relative z-10 pr-10 text-[10px] font-medium uppercase tracking-[0.2em] text-cocoa-muted sm:text-[11px]">
+                    Doctor-Led Skin Care
+                  </p>
 
-              <h3
-                id="skin-check-popup-title"
-                className="relative z-10 mt-2.5 pr-6 font-serif text-3xl font-normal leading-[1.08] text-cocoa sm:text-[2.15rem]"
-              >
-                Understand your skin,{" "}
-                <em className="italic text-[#8C5A32]">clearly.</em>
-              </h3>
+                  <h3
+                    id="skin-check-popup-title"
+                    className="relative z-10 mt-2.5 pr-6 font-serif text-3xl font-normal leading-[1.08] text-cocoa sm:text-[2.15rem]"
+                  >
+                    Understand your skin,{" "}
+                    <em className="italic text-[#8C5A32]">clearly.</em>
+                  </h3>
 
-              <p className="relative z-10 mt-3 text-xs leading-relaxed text-cocoa/80 sm:text-sm">
-                Share a photo and a few details. Get a simple skin snapshot,
-                then talk to a Miss Skin dermatologist about a plan that fits
-                you.
-              </p>
-            </div>
+                  <p className="relative z-10 mt-3 text-xs leading-relaxed text-cocoa/80 sm:text-sm">
+                    Share a photo and a few details. Get a simple skin snapshot,
+                    then talk to a Miss Skin dermatologist about a plan that fits
+                    you.
+                  </p>
+                </div>
 
-            {/* 3 Clear Steps */}
-            <ol className="mt-5 space-y-3">
-              {SKIN_CHECK_STEPS.map((step, idx) => (
-                <li key={step} className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8C5A32] text-xs font-medium text-cream">
-                    {idx + 1}
-                  </span>
-                  <span className="text-sm text-cocoa">{step}</span>
-                </li>
-              ))}
-            </ol>
+                {/* 3 Clear Steps */}
+                <ol className="mt-5 space-y-3">
+                  {SKIN_CHECK_STEPS.map((step, idx) => (
+                    <li key={step} className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#8C5A32] text-xs font-medium text-cream">
+                        {idx + 1}
+                      </span>
+                      <span className="text-sm text-cocoa">{step}</span>
+                    </li>
+                  ))}
+                </ol>
 
-            <p className="mt-4 text-xs leading-relaxed text-cocoa-muted">
-              Takes about two minutes. {CLINIC_CONTACT.disclaimer}
-            </p>
+                <p className="mt-4 text-xs leading-relaxed text-cocoa-muted">
+                  Takes about two minutes. {CLINIC_CONTACT.disclaimer}
+                </p>
 
-            {/* Primary CTA -> https://appointment.misskin.in/skin-check/ */}
-            <div className="mt-5 space-y-3">
-              <MagneticButton
-                href={SKIN_CHECK_URL}
-                variant="primary"
-                onClick={dismissPopup}
-                className="w-full !bg-[#8C5A32] !border-[#8C5A32] hover:!text-cream"
-              >
-                <span>Start my skin check</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </MagneticButton>
+                <div className="mt-5 space-y-3">
+                  <MagneticButton
+                    variant="primary"
+                    onClick={() => {
+                      closeButtonRef.current?.focus({ preventScroll: true });
+                      setIsSkinCheckStarted(true);
+                    }}
+                    className="w-full !bg-[#8C5A32] !border-[#8C5A32] hover:!text-cream"
+                  >
+                    <span>Start my skin check</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </MagneticButton>
 
-              <a
-                href={CLINIC_CONTACT.phoneHref}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-cocoa/15 bg-cream-soft px-4 py-2.5 text-xs font-medium text-cocoa transition-colors hover:border-peach hover:text-peach"
-              >
-                <Phone className="h-3.5 w-3.5 text-peach" />
-                <span>Prefer to talk? Call {CLINIC_CONTACT.phoneDisplay}</span>
-              </a>
-            </div>
+                  <a
+                    href={CLINIC_CONTACT.phoneHref}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-cocoa/15 bg-cream-soft px-4 py-2.5 text-xs font-medium text-cocoa transition-colors hover:border-peach hover:text-peach"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-peach" />
+                    <span>Prefer to talk? Call {CLINIC_CONTACT.phoneDisplay}</span>
+                  </a>
+                </div>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}
